@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Crujiente — Recetario Air Fryer</title>
+<meta name="description" content="Más de 300 recetas para freidora de aire, pensadas para la cocina argentina. Buscá, guardá favoritas y armá tu lista de compras.">
+<meta name="theme-color" content="#1E1712">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Crujiente">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="view active" id="view-home">
+    <div class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="brand-word">Cruj<em>ie</em>nte</span>
+        </div>
+        <button class="icon-btn" id="btn-shop-shortcut" aria-label="Lista de compras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </button>
+      </div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" class="search-input" id="search-input" placeholder="Buscar receta o ingrediente…" autocomplete="off">
+      </div>
+      <div class="chips" id="category-chips"></div>
+    </div>
+
+    <div class="scroll" id="home-scroll">
+      <div class="install-banner hidden" id="install-banner">
+        <p><strong>Instalá la app</strong>Accedé desde tu pantalla de inicio, sin conexión.</p>
+        <button id="btn-install">Instalar</button>
+        <button class="x" id="btn-install-dismiss" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div id="home-results"></div>
+    </div>
+  </section>
+
+  <!-- ======================= FAVORITOS ======================= -->
+  <section class="view" id="view-favorites">
+    <div class="topbar">
+      <div class="topbar-row">
+        <h1 style="font-size:20px;">Tus favoritas</h1>
+      </div>
+    </div>
+    <div class="scroll" id="favorites-scroll"></div>
+  </section>
+
+  <!-- ======================= LISTA DE COMPRAS ======================= -->
+  <section class="view" id="view-shop">
+    <div class="topbar">
+      <div class="topbar-row">
+        <h1 style="font-size:20px;">Lista de compras</h1>
+        <button class="link-btn" id="btn-clear-shop">Vaciar</button>
+      </div>
+    </div>
+    <div class="scroll" id="shop-scroll"></div>
+  </section>
+
+  <!-- ======================= MÁS / AJUSTES ======================= -->
+  <section class="view" id="view-more">
+    <div class="topbar">
+      <div class="topbar-row">
+        <h1 style="font-size:20px;">Más</h1>
+      </div>
+    </div>
+    <div class="scroll" id="more-scroll"></div>
+  </section>
+
+  <!-- ======================= DETALLE DE RECETA ======================= -->
+  <section class="view" id="view-detail">
+    <div class="detail-header">
+      <button class="icon-btn" id="btn-back-detail" aria-label="Volver">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+      <button class="fav-toggle" id="detail-fav-btn" style="position:static;width:40px;height:40px;background:var(--bg-elevated);border:1px solid var(--hairline);color:var(--text)" aria-label="Guardar en favoritos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      </button>
+    </div>
+
+    <div class="detail-hero" id="detail-hero">
+      <div class="detail-hero-art" id="detail-hero-art"></div>
+      <span class="cat-tag" id="detail-cat-tag">Categoría</span>
+      <h1 id="detail-title">Título de la receta</h1>
+    </div>
+
+    <div class="dial-row">
+      <div class="dial-stat">
+        <span class="val" id="detail-prep">–</span>
+        <span class="lbl">Prep.</span>
+      </div>
+      <div class="dial-stat">
+        <span class="val" id="detail-cook">–</span>
+        <span class="lbl">Cocción</span>
+      </div>
+      <div class="dial-stat">
+        <div class="servings-control">
+          <button id="serv-minus" aria-label="Menos porciones">−</button>
+          <span class="val" id="detail-servings">2</span>
+          <button id="serv-plus" aria-label="Más porciones">+</button>
+        </div>
+        <span class="lbl">Porciones</span>
+      </div>
+    </div>
+
+    <p class="detail-desc hidden" id="detail-desc"></p>
+
+    <div class="detail-tabs">
+      <button class="detail-tab active" data-tab="ing">Ingredientes</button>
+      <button class="detail-tab" data-tab="steps">Preparación</button>
+    </div>
+
+    <ul class="ing-list" id="detail-ing-list"></ul>
+    <ol class="steps-list hidden" id="detail-steps-list"></ol>
+
+    <div class="detail-actions">
+      <button class="btn btn-secondary" id="btn-add-shop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/></svg>
+        A la lista
+      </button>
+      <button class="btn btn-primary" id="btn-cook-mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+        Modo cocina
+      </button>
+    </div>
+  </section>
+
+  <!-- ======================= BOTTOM NAV ======================= -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-view="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V10"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="nav-btn" data-view="favorites">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 1 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      <span>Favoritas</span>
+    </button>
+    <button class="nav-btn" data-view="shop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Lista</span>
+      <span class="badge hidden" id="shop-badge">0</span>
+    </button>
+    <button class="nav-btn" data-view="more">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- ======================= MODO COCINA (overlay) ======================= -->
+  <div class="cookmode hidden" id="cookmode">
+    <div class="cookmode-top">
+      <button class="icon-btn" id="btn-close-cookmode" aria-label="Cerrar modo cocina">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="eyebrow" id="cookmode-recipe-title" style="margin:0;"></span>
+      <div style="width:40px;"></div>
+    </div>
+    <div class="cookmode-progress" id="cookmode-progress"></div>
+    <div class="cookmode-body">
+      <span class="cookmode-stepnum" id="cookmode-stepnum">Paso 1 de 6</span>
+      <p class="cookmode-text" id="cookmode-text">Texto del paso</p>
+      <div class="timer-dial hidden" id="timer-dial">
+        <svg class="ring" viewBox="0 0 150 150" width="150" height="150">
+          <circle cx="75" cy="75" r="68" fill="none" stroke="var(--hairline)" stroke-width="6"/>
+          <circle id="timer-ring-progress" cx="75" cy="75" r="68" fill="none" stroke="var(--gold)" stroke-width="6" stroke-linecap="round" stroke-dasharray="427" stroke-dashoffset="0"/>
+        </svg>
+        <span class="time" id="timer-time">05:00</span>
+      </div>
+      <button class="btn btn-secondary hidden" id="btn-timer-toggle" style="max-width:200px;">Iniciar temporizador</button>
+    </div>
+    <div class="cookmode-nav">
+      <button class="btn btn-secondary" id="btn-step-prev">Anterior</button>
+      <button class="btn btn-primary" id="btn-step-next">Siguiente</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
